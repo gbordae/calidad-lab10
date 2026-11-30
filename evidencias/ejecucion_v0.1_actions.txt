@@ -1,0 +1,3 @@
+RUN v0.1 (fallido): https://github.com/gbordae/calidad-lab10/actions/runs/46442245088/job/141930150917
+Commit: 4963933
+Resultado: FAILED (test_umbral)
