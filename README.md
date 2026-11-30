@@ -49,6 +49,13 @@ Piloto ágil de calidad de software inspirado en CMMI nivel 3, aplicado a la fun
 
 Todas las evidencias corresponden a la **misma versión evaluada** (`v0.2` · `6fe1804`). El detalle se encuentra en **P5 · Tablero de control** y el acta en **P6 · Acta de revisión y mejora**.
 
+## Cuestionario
+
+Las tres respuestas razonadas se desarrollan en el **informe adjunto, sección VII**. Síntesis:
+1. Proceso definido evidenciado por P1 + cadena v0.1→v0.2→P4/P5; adopción organizacional pendiente (declarada en P6).
+2. Verificación = técnica (pruebas + Ruff); validación = RQ-02 exige ambas pruebas sobre la misma versión evaluada.
+3. Liberación pendiente: sin evidencia de análisis estático en versión final no se cumplen las cuatro metas simultáneas.
+
 ---
 
 # P1 · Ficha de proceso
