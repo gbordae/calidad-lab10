@@ -1,0 +1,24 @@
+======================================================
+EJECUCION VERIFICACION - v0.2
+Commit: 6fe1804
+Tag: v0.2
+Corrige: INC-01 (limite >= 100) e INC-02 (I001 imports)
+Fecha: Mon, Nov 30, 2026 10:06:05 AM
+Entorno: Python 3.12.7 | ruff 0.17.6
+======================================================
+
+----- 1) Ruff (analisis estatico) -----
+All checks passed!
+EXIT_RUFF=0
+
+----- 2) unittest (pruebas funcionales) -----
+test_mayor (test_total.PruebasTotal.test_mayor) ... ok
+test_menor (test_total.PruebasTotal.test_menor) ... ok
+test_negativo (test_total.PruebasTotal.test_negativo) ... ok
+test_umbral (test_total.PruebasTotal.test_umbral) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT_UNITTEST=0

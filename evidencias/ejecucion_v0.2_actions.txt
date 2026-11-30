@@ -1,0 +1,4 @@
+RUN v0.2 (verde): https://github.com/gbordae/calidad-lab10/actions/runs/46446500743
+Commit: 6fe1804
+Tag: v0.2
+Resultado: SUCCESS (4/4 pruebas, Ruff 0)
