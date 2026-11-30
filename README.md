@@ -54,10 +54,105 @@ Estados permitidos: **Pendiente · En curso · En verificación · Hecho**.
 
 | ID | Tarea | Estado | Responsable | Criterio de cierre | Evidencia |
 |---|---|---|---|---|---|
-| T1 | Definir el proceso (P1) | Hecho | Estudiante | Ficha versionada completa | P1 v1.0 |
-| T2 | Crear repositorio y archivos base | Pendiente | Estudiante | 3 archivos creados + commit `v0.1` | *(se completará en Fase 2)* |
-| T3 | Ejecutar línea base | Pendiente | Estudiante | Salida con 3/4 pruebas y Ruff registrado | `evidencias/ejecucion_v0.1.txt` |
-| T4 | Registrar INC-01 | Pendiente | Estudiante | P3 completo con severidad justificada | INC-01 |
-| T5 | Corregir defecto y versionar | Pendiente | Estudiante | 4/4 pruebas + commit `v0.2` | `evidencias/ejecucion_v0.2.txt` |
-| T6 | Medir y trazar | Pendiente | Estudiante | P4 y P5 completos con datos observados | P4, P5 |
-| T7 | Revisar y liberar | Pendiente | Estudiante | Acta P6 + decisión en `README.md` | P6 |
+| T1 | Definir el proceso (P1) | ✅ Hecho | Estudiante | Ficha versionada completa | P1 v1.0 |
+| T2 | Crear repositorio y archivos base | ✅ Hecho | Estudiante | 3 archivos creados + commit `v0.1` | commit `4963933` · tag `v0.1` |
+| T3 | Ejecutar línea base | ✅ Hecho | Estudiante | Salida con 3/4 pruebas y Ruff registrado | `evidencias/ejecucion_v0.1.txt` + run de Actions (URL en `ejecucion_v0.1_actions.txt`) |
+| T4 | Registrar INC-01 e INC-02 | ✅ Hecho | Estudiante | P3 completo con severidad justificada | P3 (INC-01, INC-02) |
+| T5 | Corregir defectos y versionar | ✅ Hecho | Estudiante | 4/4 pruebas + commit `v0.2` | commit `6fe1804` · tag `v0.2` |
+| T6 | Medir y trazar | ✅ Hecho | Estudiante | P4 y P5 completos con datos observados | P4, P5 |
+| T7 | Revisar y liberar | ✅ Hecho | Estudiante | Acta P6 + decisión de liberación | P6 |
+
+---
+
+# P3 · Incidencias
+
+## INC-01 · Defecto en el límite de aplicación del descuento
+
+| Campo | Valor |
+|---|---|
+| **Requisito y prueba** | RQ-02 · `test_umbral` |
+| **Versión inicial** | v0.1 · commit `4963933` |
+| **Pasos de reproducción** | Ejecutar `total(100)` desde el intérprete de Python o vía `test_umbral`. |
+| **Esperado** | 90 |
+| **Observado** | 100 |
+| **Severidad** | **Alta** — incumple una regla de negocio (descuento no aplicado en el umbral exacto). |
+| **Cambio correctivo** | En `total.py`: `if monto > 100:` → `if monto >= 100:`. |
+| **Repetición** | Segunda ejecución sobre v0.2: `test_umbral` **OK**. |
+| **Estado** | Abierta → Corregida → Cerrada (con evidencia en Fase 5). |
+
+## INC-02 · Bloque de imports sin separar (Ruff I001)
+
+| Campo | Valor |
+|---|---|
+| **Requisito y prueba** | RQ-01, RQ-02, RQ-03 · transversal a `test_total.py` (no rompe ninguna prueba funcional). |
+| **Versión inicial** | v0.1 · commit `4963933` |
+| **Pasos de reproducción** | Ejecutar `python -m ruff check .`. |
+| **Esperado** | 0 hallazgos |
+| **Observado** | `I001 Import block is un-sorted or un-formatted` en `test_total.py:1:1` |
+| **Severidad** | **Baja** — no afecta comportamiento; afecta la calidad estática y bloquea la regla de liberación. |
+| **Cambio correctivo** | Insertar línea en blanco entre `import unittest` y `from total import total`. |
+| **Repetición** | Segunda ejecución sobre v0.2: `All checks passed!` |
+| **Estado** | Abierta → Corregida → Cerrada (con evidencia en Fase 5). |
+
+---
+
+# P4 · Matriz de trazabilidad
+
+Versión evaluada: **v0.2** · commit `6fe1804` · tag `v0.2`  
+Ejecución de referencia: `evidencias/ejecucion_v0.2.txt` + run de GitHub Actions (ver P5).
+
+| Requisito | Criterio | Prueba(s) | Versión | Ejecución | Resultado | Incidencia asociada |
+|---|---|---|---|---|---|---|
+| RQ-01 · Sin descuento | 99 → 99 | `test_menor` | v0.2 | `ejecucion_v0.2.txt` | ✅ OK | — |
+| RQ-02 · Con descuento | 100 → 90 y 101 → 91 | `test_umbral`, `test_mayor` | v0.2 | `ejecucion_v0.2.txt` | ✅ OK | INC-01 (cerrada) |
+| RQ-03 · Rechazo de monto negativo | -1 → `ValueError` | `test_negativo` | v0.2 | `ejecucion_v0.2.txt` | ✅ OK | — |
+
+**Requisitos validados en v0.2: 3/3 = 100 %**, todos con evidencia enlazada a la misma versión evaluada.
+
+**Contraste con v0.1 (línea base):** 2/3 = 66.7 % — RQ-02 no quedaba validado porque `test_umbral` fallaba (INC-01). INC-02 no afectaba la validación funcional (era hallazgo estático), pero bloqueaba la regla de liberación por el indicador "análisis estático".
+
+---
+
+# P5 · Tablero de control
+
+Versión evaluada: **v0.2** · commit `6fe1804` · tag `v0.2`.
+
+| Indicador | Línea base (v0.1) | Valor final (v0.2) | Meta | Evidencia | Decisión |
+|---|---|---|---|---|---|
+| **Pruebas aprobadas** | 3/4 = 75 % | 4/4 = 100 % | 100 % | `evidencias/ejecucion_v0.2.txt` · run Actions v0.2 | ✅ Cumple |
+| **Trazabilidad validada** | 2/3 = 66.7 % | 3/3 = 100 % | 100 % | P4 (esta matriz) | ✅ Cumple |
+| **Defectos altos abiertos** | 1 (INC-01) | 0 | 0 | INC-01 cerrada en P3 + evidencia de v0.2 | ✅ Cumple |
+| **Análisis estático (Ruff)** | 1 hallazgo (I001 · INC-02) | 0 hallazgos | 0 | `evidencias/ejecucion_v0.2.txt` · run Actions v0.2 | ✅ Cumple |
+
+**Enlaces de ejecución:**
+- Run **v0.1** (rojo, línea base): URL registrada en `evidencias/ejecucion_v0.1_actions.txt`.
+- Run **v0.2** (verde, verificación): <https://github.com/gbordae/calidad-lab10/actions/runs/46446500743>
+
+**Regla de liberación aplicada:** las **cuatro metas** se cumplen y todas las evidencias corresponden a la **misma versión final** (`v0.2` · `6fe1804`). → **Liberación autorizada.**
+
+---
+
+# P6 · Acta de revisión y mejora
+
+Versión revisada: **v0.2** · commit `6fe1804` · tag `v0.2`  
+Revisión realizada por: Estudiante (rol único del piloto, autorrevisión didáctica).  
+Fecha de revisión: 2026-11-30.
+
+| Criterio | Estado | Evidencia | Hallazgo | Acción | Responsable | Plazo |
+|---|---|---|---|---|---|---|
+| **Proceso definido** | ✅ Cumple | P1 v1.0 (alcance, responsables, criterios, adaptación) | Ninguno | — | Estudiante | — |
+| **Aplicación demostrada** | ✅ Cumple | v0.1 (`4963933`) → INC-01/INC-02 → v0.2 (`6fe1804`) + repetición en Fase 5 | Ninguno | — | Estudiante | — |
+| **Evidencia coherente** | ✅ Cumple | P4 (3/3) y P5 (4 metas) sobre el mismo commit `6fe1804`; logs de v0.2 enlazados | Ninguno | — | Estudiante | — |
+| **Preparación organizacional** | ⚠️ Parcial | No hay evidencia de uso en otros proyectos, formación ni revisión independiente | Falta adopción sostenida a nivel organizacional | Programar una segunda iteración del piloto en otro proyecto del curso; documentar formación y revisión independiente | Estudiante / Docente | Próxima iteración (semestre 2026-II) |
+| **Mejora del proceso (lección aprendida)** | ✅ Cumple | El piloto deja la lección: "el primer pipeline rara vez sale limpio; conviene registrar hallazgos estáticos como incidencia separada" | Sugerencia: incorporar `pre-commit` con Ruff y añadir pruebas de borde (monto = 0, monto no entero) | Incorporar `pre-commit` y dos pruebas de borde al proceso estándar para el siguiente ciclo | Estudiante | Próximo ciclo (iteración 2) |
+
+## Decisión de liberación
+
+**Autorizada.** Se cumplen las cuatro metas de la regla de liberación (pruebas 100 %, trazabilidad 100 %, defectos altos abiertos 0, análisis estático 0) y todas las evidencias corresponden a la misma versión final (`v0.2` · `6fe1804`).
+
+## Pendientes de preparación organizacional
+
+- Uso sostenido en más de un proyecto (segunda iteración del piloto).
+- Formación formal del equipo en el proceso estándar.
+- Revisión independiente por un par o evaluador autorizado.
+- Cierre de la brecha de preparación organizacional **antes** de una evaluación CMMI formal.
