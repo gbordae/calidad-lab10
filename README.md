@@ -21,13 +21,33 @@ Piloto ágil de calidad de software inspirado en CMMI nivel 3, aplicado a la fun
 | `evidencias/` | Registros locales de ejecución |
 | `README.md` | Este documento: P1, P2 y decisión de liberación |
 
+## Enlaces a evidencias
+
+| Evidencia | Enlace / ruta |
+|---|---|
+| Código fuente final | `total.py` en commit `6fe1804` (tag `v0.2`) |
+| Pruebas unitarias | `test_total.py` en commit `6fe1804` |
+| Workflow de integración continua | `.github/workflows/calidad.yml` |
+| Tag línea base (con defecto) | `v0.1` → commit `4963933` |
+| Tag versión corregida | `v0.2` → commit `6fe1804` |
+| Run de Actions v0.1 (rojo, línea base) | URL en `evidencias/ejecucion_v0.1_actions.txt` |
+| Run de Actions v0.2 (verde, verificación) | <https://github.com/gbordae/calidad-lab10/actions/runs/46446500743> |
+| Log local de la línea base | `evidencias/ejecucion_v0.1.txt` |
+| Log local de la verificación | `evidencias/ejecucion_v0.2.txt` |
+| Plantillas P1–P6 | Secciones **P1** a **P6** de este README |
+
 ## Decisión de liberación
 
-*(Se completará al cierre del piloto.)*
+**Autorizada.** La versión final **v0.2** (commit `6fe1804`, tag `v0.2`) cumple las cuatro metas de la regla de liberación:
 
-## Cuestionario
+| Indicador | Valor final | Meta | Estado |
+|---|---|---|---|
+| Pruebas aprobadas | 4/4 = 100 % | 100 % | ✅ |
+| Trazabilidad validada | 3/3 = 100 % | 100 % | ✅ |
+| Defectos altos abiertos | 0 | 0 | ✅ |
+| Hallazgos de Ruff | 0 | 0 | ✅ |
 
-*(Se completará al cierre del piloto.)*
+Todas las evidencias corresponden a la **misma versión evaluada** (`v0.2` · `6fe1804`). El detalle se encuentra en **P5 · Tablero de control** y el acta en **P6 · Acta de revisión y mejora**.
 
 ---
 
